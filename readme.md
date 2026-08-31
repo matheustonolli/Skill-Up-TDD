@@ -1,196 +1,189 @@
-# SkillUp-TDD
+# SkillUp TDD
 
-**Disciplina:** Testes de Software
+Projeto de software desenvolvido com foco na aplicação prática de **Test-Driven Development (TDD)**, testes unitários e testes de integração.
 
-**Fase:** 3
+A aplicação utiliza **Node.js, Express, Sequelize, Vitest e Supertest**, com uma arquitetura modular e uma suíte de testes automatizados para validar regras de negócio e o comportamento da API.
 
-**Avaliação:** N3 – Evolução do Projeto com TDD
-
-**Integrante:** Matheus Tonolli Cordeiro
+> Projeto desenvolvido durante a disciplina de Testes de Software do curso de Engenharia de Software.
 
 ---
 
-# Sumário
+## 🎯 Sobre o projeto
 
-- [Objetivo do Projeto](#objetivo-do-projeto)
-- [Tecnologias Utilizadas](#tecnologias-utilizadas)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Nova Funcionalidade Implementada](#nova-funcionalidade-implementada)
-- [Conceito de TDD](#conceito-de-tdd)
-- [Aplicação do TDD no Projeto](#aplicação-do-tdd-no-projeto)
-- [Testes Unitários](#testes-unitários)
-- [Testes de Integração](#testes-de-integração)
-- [Resultados Obtidos](#resultados-obtidos)
-- [Como Executar](#como-executar)
-- [Conclusão](#conclusão)
+O **SkillUp TDD** é um projeto desenvolvido para aplicar conceitos de qualidade de software e desenvolvimento guiado por testes.
 
----
+A aplicação possui funcionalidades de gerenciamento de usuários e lições, organizadas em diferentes camadas:
 
-# Objetivo do Projeto
+- Model
+- Service
+- Controller
+- Routes
 
-Este projeto foi desenvolvido como continuação da avaliação N2 da disciplina de Testes de Software, utilizando a metodologia **Test-Driven Development (TDD)**.
+Durante a evolução do projeto, a funcionalidade **Lesson (Lição)** foi desenvolvida utilizando a metodologia TDD, aplicando o ciclo **Red → Green → Refactor** durante a implementação das regras de negócio.
 
-Na etapa anterior do projeto foi implementada a funcionalidade de gerenciamento de usuários. Para a N3, o sistema foi evoluído com a implementação de uma nova funcionalidade denominada **Lesson (Lição)**, seguindo o mesmo padrão arquitetural já existente na aplicação.
+O projeto aborda conceitos como:
 
-O objetivo principal foi aplicar na prática os conceitos de desenvolvimento guiado por testes, criando uma nova funcionalidade completa utilizando as camadas Model, Service, Controller e Routes, acompanhadas por testes unitários e de integração.
-
-O trabalho demonstra:
-
-- Aplicação do ciclo Red-Green-Refactor;
-- Desenvolvimento guiado por testes (TDD);
-- Implementação de uma nova funcionalidade seguindo arquitetura modular;
-- Criação de testes unitários e testes de integração;
-- Utilização de mocks para isolamento de dependências;
-- Validação de regras de negócio;
-- Evolução segura do software através da suíte de testes automatizados.
+- Test-Driven Development (TDD)
+- Testes unitários
+- Testes de integração
+- Mocks e isolamento de dependências
+- Assertions
+- Validação de regras de negócio
+- Testes de endpoints HTTP
+- Arquitetura modular
+- Tratamento de cenários de sucesso e erro
 
 ---
 
-# Tecnologias Utilizadas
+## 🛠️ Tecnologias utilizadas
 
-| Tecnologia | Função no Projeto |
-|------------|-------------------|
-| Node.js | Ambiente de execução JavaScript |
-| Express | Framework para construção da API |
-| Sequelize | ORM utilizado na camada Model |
-| Vitest | Framework de testes unitários |
+| Tecnologia | Utilização |
+|---|---|
+| JavaScript | Linguagem principal |
+| Node.js | Ambiente de execução |
+| Express | Construção da API |
+| Sequelize | ORM e acesso ao banco de dados |
+| MySQL / mysql2 | Persistência dos dados |
+| Vitest | Testes unitários |
 | Supertest | Testes de integração HTTP |
-| bcryptjs | Criptografia de senhas |
-| MySQL / mysql2 | Persistência de dados |
-| dotenv | Variáveis de ambiente |
-| express-session | Controle de sessões |
+| bcryptjs | Hash de senhas |
+| dotenv | Gerenciamento de variáveis de ambiente |
+| express-session | Gerenciamento de sessões |
 | connect-flash | Mensagens temporárias |
 | multer | Upload de arquivos |
 | morgan | Logs de requisições |
 
 ---
 
-# Estrutura do Projeto
+## 🏗️ Arquitetura
+
+O projeto utiliza uma estrutura modular, separando responsabilidades entre as camadas de modelo, serviço, controller e rotas.
 
 ```text
 skill-up-tdd/
 ├── src/
+│   ├── app.js
+│   ├── server.js
+│   │
+│   ├── config/
+│   │   └── database.js
+│   │
+│   └── modules/
+│       │
+│       ├── health/
+│       │   ├── health.service.js
+│       │   └── __tests__/
+│       │       └── health.service.test.js
+│       │
+│       ├── user/
+│       │   ├── user.model.js
+│       │   ├── user.service.js
+│       │   ├── user.controller.js
+│       │   ├── user.routes.js
+│       │   └── __tests__/
+│       │       ├── user.service.test.js
+│       │       └── user.controller.test.js
+│       │
+│       └── lesson/
+│           ├── lesson.model.js
+│           ├── lesson.service.js
+│           ├── lesson.controller.js
+│           ├── lesson.routes.js
+│           └── __tests__/
+│               ├── lesson.service.test.js
+│               └── lesson.controller.test.js
 │
-├── app.js
-├── server.js
+├── test/
+│   └── setup.js
 │
-├── config/
-│   └── database.js
-│
-└── modules/
-│
-├── health/
-│   ├── health.service.js
-│   └── __tests__/
-│       └── health.service.test.js
-│
-├── user/
-│   ├── user.model.js
-│   ├── user.service.js
-│   ├── user.controller.js
-│   ├── user.routes.js
-│   └── __tests__/
-│       ├── user.service.test.js
-│       └── user.controller.test.js
-│
-└── lesson/
-    ├── lesson.model.js
-    ├── lesson.service.js
-    ├── lesson.controller.js
-    ├── lesson.routes.js
-    └── __tests__/
-        ├── lesson.service.test.js
-        └── lesson.controller.test.js
-
-test/
-└── setup.js
-
-vitest.config.js
-package.json
+├── vitest.config.js
+└── package.json
 ```
 
-A arquitetura foi organizada em módulos independentes, facilitando manutenção, escalabilidade e testes.
+Essa separação facilita a manutenção da aplicação e permite testar as regras de negócio de maneira isolada.
 
 ---
 
-# Nova Funcionalidade Implementada
+## 📚 Funcionalidade Lesson
 
-## Lesson (Lição)
+A funcionalidade **Lesson** permite realizar o gerenciamento de lições dentro da aplicação.
 
-A funcionalidade Lesson foi criada para permitir o gerenciamento de lições dentro da aplicação.
-
-Cada lição possui:
+Cada lição possui informações como:
 
 | Campo | Descrição |
-|---------|------------|
-| id | Identificador da lição |
-| title | Título da lição |
-| description | Descrição da lição |
-| completed | Status de conclusão |
-| createdAt | Data de criação |
-| updatedAt | Data de atualização |
+|---|---|
+| `id` | Identificador da lição |
+| `title` | Título |
+| `description` | Descrição |
+| `completed` | Status de conclusão |
+| `createdAt` | Data de criação |
+| `updatedAt` | Data da última atualização |
 
-## Operações Disponíveis
+### Operações disponíveis
 
-- Criar lição
+- Criar uma lição
 - Listar lições
-- Buscar lição por ID
-- Atualizar lição
-- Excluir lição
-- Marcar lição como concluída
+- Buscar uma lição por ID
+- Atualizar uma lição
+- Excluir uma lição
+- Marcar uma lição como concluída
 
-## Rotas Disponíveis
+### Endpoints
 
-| Método | Rota | Função |
-|----------|--------|---------|
-| POST | /lessons | Criar lição |
-| GET | /lessons | Listar lições |
-| GET | /lessons/:id | Buscar por ID |
-| PUT | /lessons/:id | Atualizar lição |
-| DELETE | /lessons/:id | Excluir lição |
-| PATCH | /lessons/:id/complete | Marcar como concluída |
-
-## Regras de Negócio
-
-- O título é obrigatório.
-- A descrição é obrigatória.
-- Toda lição inicia com completed = false.
-- Não é possível buscar uma lição inexistente.
-- Não é possível atualizar uma lição inexistente.
-- Não é possível excluir uma lição inexistente.
-- Não é possível marcar como concluída uma lição inexistente.
+| Método | Endpoint | Descrição |
+|---|---|---|
+| `POST` | `/lessons` | Criar uma lição |
+| `GET` | `/lessons` | Listar lições |
+| `GET` | `/lessons/:id` | Buscar uma lição |
+| `PUT` | `/lessons/:id` | Atualizar uma lição |
+| `DELETE` | `/lessons/:id` | Excluir uma lição |
+| `PATCH` | `/lessons/:id/complete` | Marcar como concluída |
 
 ---
 
-# Conceito de TDD
+## 📋 Regras de negócio
 
-Test-Driven Development (TDD) é uma metodologia de desenvolvimento baseada na criação de testes antes da implementação do código.
+A implementação considera diferentes regras e cenários de erro, incluindo:
 
-O processo é dividido em três etapas:
+- O título da lição é obrigatório.
+- A descrição da lição é obrigatória.
+- Novas lições são criadas com `completed = false`.
+- Uma lição inexistente não pode ser consultada.
+- Uma lição inexistente não pode ser atualizada.
+- Uma lição inexistente não pode ser excluída.
+- Uma lição inexistente não pode ser marcada como concluída.
 
-## Red
-
-Criar um teste que inicialmente falha.
-
-## Green
-
-Implementar o código mínimo necessário para fazer o teste passar.
-
-## Refactor
-
-Melhorar a estrutura do código mantendo todos os testes aprovados.
-
-Esse ciclo foi repetido durante toda a implementação da funcionalidade Lesson.
+Essas regras são validadas através da suíte de testes automatizados.
 
 ---
 
-# Aplicação do TDD no Projeto
+# 🧪 Test-Driven Development
 
-## Red
+O desenvolvimento da funcionalidade Lesson utilizou **Test-Driven Development (TDD)**.
 
-Inicialmente foi criado um teste verificando que uma lição não poderia ser criada sem título.
+O processo segue um ciclo composto por três etapas:
 
-Exemplo:
+### 🔴 Red
+
+Primeiro é criado um teste que representa o comportamento esperado da aplicação.
+
+Como a funcionalidade ainda não foi implementada, inicialmente o teste deve falhar.
+
+### 🟢 Green
+
+Em seguida, é implementado o código mínimo necessário para fazer o teste passar.
+
+### 🔵 Refactor
+
+Com o teste aprovado, o código pode ser reorganizado e melhorado mantendo o comportamento esperado.
+
+O ciclo então é repetido para as próximas regras e funcionalidades.
+
+---
+
+## 🔴 Red — criando o teste
+
+Um dos cenários implementados verifica que uma lição não pode ser criada sem título.
 
 ```javascript
 it('deve falhar ao criar lição sem título', async () => {
@@ -203,13 +196,13 @@ it('deve falhar ao criar lição sem título', async () => {
 });
 ```
 
-Nesse momento o teste falhava porque a validação ainda não existia.
+Antes da implementação da validação, esse teste falha.
 
 ---
 
-## Green
+## 🟢 Green — implementando a regra
 
-Foi implementada a validação mínima no Service:
+Para atender ao comportamento definido pelo teste, foi adicionada a validação:
 
 ```javascript
 if (!data.title || data.title.trim() === '') {
@@ -217,13 +210,13 @@ if (!data.title || data.title.trim() === '') {
 }
 ```
 
-Após a implementação o teste passou.
+Após a implementação, o teste passa.
 
 ---
 
-## Refactor
+## 🔵 Refactor — melhorando o código
 
-Foi criada uma função auxiliar para evitar duplicação de código na verificação da existência de uma lição:
+Durante a refatoração, verificações repetidas relacionadas à existência de uma lição foram centralizadas em uma função auxiliar:
 
 ```javascript
 async function assertLessonExists(id) {
@@ -237,53 +230,56 @@ async function assertLessonExists(id) {
 }
 ```
 
-Essa melhoria reduziu repetição e manteve todos os testes aprovados.
+Dessa forma, a duplicação é reduzida sem alterar o comportamento já validado pelos testes.
 
 ---
 
-# Testes Unitários
+# ✅ Testes automatizados
 
-Foram implementados **11 testes unitários** para a camada Service da funcionalidade Lesson.
+A funcionalidade Lesson possui:
 
-Os testes utilizam mocks do Sequelize para isolar a lógica de negócio.
+**11 testes unitários**  
+**10 testes de integração**
 
-## Exemplo 1 — Criação de Lição
+Os testes cobrem as principais regras de negócio e comportamentos HTTP da funcionalidade.
 
-Objetivo:
+---
 
-Verificar se uma lição é criada corretamente quando os dados são válidos.
+## Testes unitários
 
-Assertions utilizadas:
+Os testes unitários são utilizados principalmente para validar a camada **Service**, isolando dependências externas através de mocks.
+
+Entre os cenários testados estão:
+
+- Criação de uma lição válida
+- Validação de título obrigatório
+- Validação de descrição obrigatória
+- Busca de lições
+- Busca por ID
+- Atualização
+- Exclusão
+- Alteração do status de conclusão
+- Tratamento de lições inexistentes
+
+### Exemplo — criação de lição
 
 ```javascript
 expect(result).toEqual(mockCreated);
 expect(LessonModel.create).toHaveBeenCalledOnce();
 ```
 
----
+O teste verifica tanto o resultado retornado pelo serviço quanto a chamada realizada ao Model.
 
-## Exemplo 2 — Validação de Descrição Obrigatória
-
-Objetivo:
-
-Garantir que uma lição sem descrição não seja criada.
-
-Assertions utilizadas:
+### Exemplo — validação de descrição
 
 ```javascript
 expect(...).rejects.toThrow('Descrição é obrigatória.');
 expect(LessonModel.create).not.toHaveBeenCalled();
 ```
 
----
+Além de validar o erro esperado, o teste garante que nenhuma operação de persistência seja executada quando os dados são inválidos.
 
-## Exemplo 3 — Marcar Lição como Concluída
-
-Objetivo:
-
-Garantir que o status completed seja alterado para true.
-
-Assertions utilizadas:
+### Exemplo — conclusão de uma lição
 
 ```javascript
 expect(mockLesson.update)
@@ -292,104 +288,140 @@ expect(mockLesson.update)
 expect(result).toBe(mockLesson);
 ```
 
+O teste garante que o status da lição seja corretamente atualizado.
+
 ---
 
-# Testes de Integração
+## 🔗 Testes de integração
 
-Foram implementados **10 testes de integração** utilizando Supertest.
+Os testes de integração utilizam **Supertest** para validar o comportamento HTTP da aplicação.
 
-Esses testes validam o comportamento HTTP da aplicação.
+Eles verificam a interação entre rotas, controllers e services, incluindo códigos de status e respostas retornadas pela API.
 
-## Exemplo 1 — POST /lessons
+Entre os cenários estão:
 
-Objetivo:
+- Criação de lições
+- Listagem
+- Consulta por ID
+- Atualização
+- Exclusão
+- Conclusão de uma lição
+- Requisições com dados inválidos
+- Recursos inexistentes
 
-Criar uma nova lição.
-
-Validações realizadas:
+### Exemplo — criação
 
 ```javascript
 expect(res.status).toBe(201);
 expect(res.body.title).toBe('TDD');
 ```
 
-Resultado esperado:
+O teste verifica se uma requisição válida retorna **HTTP 201** e os dados esperados.
 
-A API retorna status 201 e os dados da lição criada.
-
----
-
-## Exemplo 2 — GET /lessons/:id
-
-Objetivo:
-
-Garantir que a API retorne erro quando a lição não existir.
-
-Validações realizadas:
+### Exemplo — recurso inexistente
 
 ```javascript
 expect(res.status).toBe(404);
-
-expect(res.body.error)
-  .toBe('Lição não encontrada.');
+expect(res.body.error).toBe('Lição não encontrada.');
 ```
 
-Resultado esperado:
-
-A API retorna status HTTP 404.
+Nesse cenário, a API deve responder com **HTTP 404** quando o recurso solicitado não existe.
 
 ---
 
-# Resultados Obtidos
+## 📊 Resultados
 
-Durante a implementação da N3 foram alcançados os seguintes resultados:
+Com a implementação da funcionalidade Lesson e sua suíte de testes, o projeto passou a contar com:
 
-- Nova funcionalidade Lesson implementada com sucesso;
-- Estrutura modular utilizando Model, Service, Controller e Routes;
-- 11 testes unitários implementados;
-- 10 testes de integração implementados;
-- Cobertura das principais regras de negócio;
-- Aplicação prática da metodologia TDD;
-- Evolução segura do projeto através dos testes automatizados.
+- API organizada em módulos
+- Separação entre Model, Service, Controller e Routes
+- 11 testes unitários para a funcionalidade Lesson
+- 10 testes de integração para a funcionalidade Lesson
+- Validação automatizada das principais regras de negócio
+- Testes de cenários positivos e negativos
+- Mocks para isolamento de dependências
+- Testes de endpoints HTTP
+- Aplicação prática do ciclo Red-Green-Refactor
 
 ---
 
-# Como Executar
+# 🚀 Como executar
 
-## Instalação das Dependências
+### Pré-requisitos
+
+Para executar o projeto é necessário ter instalado:
+
+- Node.js
+- npm
+- MySQL/MariaDB
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/matheustonolli/skill-up-tdd.git
+```
+
+Entre na pasta:
+
+```bash
+cd skill-up-tdd
+```
+
+### 2. Instale as dependências
 
 ```bash
 npm install
 ```
 
-## Executar o Projeto
+### 3. Configure o ambiente
+
+Configure as variáveis necessárias para conexão com o banco de dados utilizando um arquivo `.env`.
+
+> Credenciais e informações sensíveis não devem ser adicionadas ao repositório.
+
+### 4. Execute a aplicação
 
 ```bash
 npm start
 ```
 
-ou
+ou, em ambiente de desenvolvimento:
 
 ```bash
 npm run dev
 ```
 
-## Executar os Testes
+### 5. Execute os testes
 
 ```bash
 npm test
 ```
 
-Todos os testes devem ser executados com sucesso.
+---
+
+## 💡 O que aprendi com este projeto
+
+O desenvolvimento do SkillUp TDD permitiu aplicar na prática conceitos que vão além da implementação de funcionalidades.
+
+Entre os principais aprendizados estão:
+
+- Escrever testes antes da implementação;
+- Pensar em requisitos como comportamentos verificáveis;
+- Criar testes para cenários positivos e negativos;
+- Isolar dependências utilizando mocks;
+- Testar regras de negócio separadamente;
+- Validar endpoints através de testes de integração;
+- Refatorar código com maior segurança;
+- Organizar uma aplicação em módulos com responsabilidades bem definidas.
+
+O projeto também reforçou como uma suíte de testes automatizados pode auxiliar na evolução de um software, permitindo realizar alterações com maior confiança e identificar regressões mais rapidamente.
 
 ---
 
-# Conclusão
+## 👨‍💻 Autor
 
-A evolução do projeto SkillUp-TDD permitiu aplicar na prática os conceitos estudados durante a disciplina de Testes de Software.
+**Matheus Tonolli Cordeiro**
 
-A implementação da funcionalidade Lesson seguiu rigorosamente a metodologia TDD, utilizando o ciclo Red-Green-Refactor para garantir qualidade e segurança durante o desenvolvimento.
+Estudante de Engenharia de Software e Técnico em Informática.
 
-Os testes unitários validaram as regras de negócio da camada Service, enquanto os testes de integração verificaram o comportamento das rotas e respostas HTTP da aplicação.
-
-Com a adição da nova funcionalidade e da nova suíte de testes, o projeto tornou-se mais robusto, organizado e alinhado às boas práticas de desenvolvimento de software, atendendo aos requisitos propostos para a avaliação N3.
+[LinkedIn](https://www.linkedin.com/in/matheus-tonollicordeiro/) • [GitHub](https://github.com/matheustonolli)
